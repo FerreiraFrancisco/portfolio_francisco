@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Francisco Iago · Estatístico e Analista de Dados</title>
-<meta name="description" content="Portfólio de Francisco Iago dos R. Ferreira, estatístico (UnB) e analista de dados no setor público: engenharia de dados, modelagem estatística, machine learning e BI.">
+<title>Francisco Iago · Estatístico</title>
+<meta name="description" content="Portfólio de Francisco Iago dos Reis Ferreira, estatístico e analista de dados no setor público: engenharia de dados, modelagem estatística, machine learning e BI.">
 <meta name="theme-color" content="#0B1315">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,7 +150,7 @@
   .hero-title .line>span{display:block}
   .hero-title em{color:var(--on-ink-2)}
   .hero-grid{margin-top:auto;align-items:start;row-gap:40px}
-  .hero-copy{grid-column:1/7;max-width:520px}
+  .hero-copy{grid-column:1/7;max-width:520px;padding-right:12px}
   .hero-role{font-size:clamp(19px,1.7vw,23px);line-height:1.45;color:var(--on-ink)}
   .hero-role span{color:var(--on-ink-mut)}
   .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -158,8 +158,10 @@
   .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 
   /* gráfico de regressão */
-  .chart{grid-column:8/-1;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--line-ink);border-radius:18px;padding:20px 20px 14px}
+  .chart{grid-column:7/-1;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--line-ink);border-radius:18px;padding:20px 20px 14px}
   .chart-cap{display:flex;justify-content:space-between;gap:12px;color:var(--on-ink-mut);font-family:var(--mono);font-size:12px;margin-bottom:6px}
+  .chart-cap{flex-wrap:wrap;row-gap:2px}
+  .chart-cap b,.chart-cap span{white-space:nowrap;font-variant-numeric:tabular-nums}
   .chart-cap b{font-weight:500;color:var(--on-ink-2)}
   .chart svg{width:100%;height:auto;overflow:visible;touch-action:pan-y}
   .chart .axis{stroke:rgba(255,255,255,.22)}
@@ -167,14 +169,35 @@
   .chart text{font-family:var(--mono);font-size:10px;fill:var(--on-ink-mut)}
   .chart-legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--on-ink-mut);margin-top:8px}
   .chart-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
-  .chart-legend .hint{margin-left:auto;opacity:.8;display:none}
-  @media (hover:hover) and (pointer:fine){.chart-legend .hint{display:inline}}
-  .pt{fill:var(--teal);transform-box:fill-box;transform-origin:center}
+  .chart-help{margin-top:8px;font-size:12px;line-height:1.45;color:var(--on-ink-mut)}
+  .chart-help .fine{display:none}
+  @media (hover:hover) and (pointer:fine){.chart-help .fine{display:inline}.chart-help .coarse{display:none}}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .chart-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-ink);font-family:var(--mono);font-size:11.5px;color:var(--on-ink-mut)}
+  .ctl-n{display:flex;align-items:center;gap:10px;flex:1 1 170px;min-width:0}
+  .ctl-n input{flex:1;min-width:0;accent-color:var(--amber)}
+  .ctl-n output{color:var(--on-ink);min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+  .ctl-add{display:flex;align-items:center;gap:8px}
+  #regReset{margin-left:auto}
+  .ctl-add label{display:flex;align-items:center;gap:6px}
+  .ctl-add input{width:60px;height:32px;padding:0 8px;border-radius:8px;border:1px solid var(--line-ink);background:rgba(255,255,255,.04);color:var(--on-ink);font:inherit;font-size:12px;font-variant-numeric:tabular-nums}
+  .ctl-add input::placeholder{color:var(--on-ink-mut);opacity:.7}
+  .ctl-add input[aria-invalid="true"]{border-color:var(--coral)}
+  .ctl-btn{height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--on-ink);font-family:var(--mono);font-size:11.5px;white-space:nowrap;transition:transform 160ms var(--ease-out),background-color .2s ease,border-color .2s ease}
+  .ctl-btn:active{transform:scale(.97)}
+  .ctl-btn.primary{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+  @media (hover:hover) and (pointer:fine){.ctl-btn:hover{border-color:rgba(255,255,255,.4)}.ctl-btn.primary:hover{background:#F1B455}}
+  .chart .plot-hit{fill:transparent;cursor:crosshair}
+  .chart .band,.chart .fit,.chart text,.chart .gridl,.chart .axis{pointer-events:none}
+  .chart .note{fill:#E6A28E}
+  .chart .empty-msg{fill:var(--on-ink-mut);font-size:11px}
+  .pt{fill:var(--teal);stroke:transparent;stroke-width:14;cursor:grab;touch-action:none;transform-box:fill-box;transform-origin:center;transition:transform 150ms var(--ease-out),opacity 150ms ease,fill .2s ease}
+  .pt.out{fill:var(--coral)}
+  .pt.drag{cursor:grabbing;transform:scale(1.4)}
+  .pt.removing{opacity:.25}
+  @media (hover:hover) and (pointer:fine){.pt:hover{transform:scale(1.4)}}
   .fit{stroke:var(--amber);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1 1}
   .band{fill:var(--teal);fill-opacity:.2}
-  .outlier circle{fill:var(--coral);transform-box:fill-box;transform-origin:center}
-  .outlier .ring{fill:none;stroke:var(--coral);stroke-opacity:.5}
-  .outlier text{fill:#E6A28E}
   .cross{opacity:0;transition:opacity 150ms ease;pointer-events:none}
   .cross.on{opacity:1}
   .cross .v{stroke:rgba(255,255,255,.35);stroke-dasharray:2 3}
@@ -193,11 +216,11 @@
   .hero-title .line>span{animation:rise 1050ms var(--ease-out) both;animation-delay:var(--d,0ms)}
   .hero-copy>*{animation:up 800ms var(--ease-out) both;animation-delay:var(--d,0ms)}
   .chart{--y:18px;animation:up 900ms var(--ease-out) both;animation-delay:280ms}
-  .pt{animation:pop 420ms var(--ease-out) both;animation-delay:var(--d,0ms)}
+  .pt.intro{animation:pop 420ms var(--ease-out) both;animation-delay:var(--d,0ms)}
+  .pt.new{animation:pop 260ms var(--ease-out) both}
   .fit{animation:draw 1100ms var(--ease-in-out) 760ms both}
   .band{animation:fade 800ms ease 1200ms both}
-  .outlier circle{animation:pop 500ms var(--ease-out) 1650ms both}
-  .outlier .note{animation:fade 500ms ease 1800ms both}
+  .chart .note{animation:fade 500ms ease 1800ms both}
 
   /* =========================================================
      Seções
@@ -396,9 +419,11 @@
      ========================================================= */
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .hero-title .line>span,.hero-copy>*,.chart,.pt,.outlier circle{animation:fade 400ms ease both!important}
-    .fit{animation:fade 400ms ease both}
-    .band,.outlier .note,.hero-meta{animation:fade 400ms ease both}
+    .hero-title .line>span,.hero-copy>*,.chart,.pt.intro,.pt.new{animation:fade 400ms ease both!important}
+    .pt{transition:none}
+    /* o traçado da reta é a explicação do gráfico e não desloca conteúdo: continua */
+    .fit{animation:draw 900ms var(--ease-in-out) 250ms both}
+    .band,.chart .note,.hero-meta{animation:fade 400ms ease both}
     .js .reveal{clip-path:none;opacity:0;transition:opacity 500ms ease}
     .js .reveal.in{opacity:1}
     .js .reveal img:not(.parallax),.js .reveal>svg{scale:1}
@@ -415,9 +440,12 @@
     .side{grid-template-columns:repeat(2,minmax(0,1fr))}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
   }
-  @media (max-width:960px){
+  @media (max-width:1179px){
     .hero-copy,.chart{grid-column:1/-1}
     .chart{max-width:640px}
+    .hero-grid{margin-top:0}
+  }
+  @media (max-width:960px){
     .hero-inner{min-height:auto}
     .hero-meta .sp{margin-left:0}
     .sec-index{grid-column:1/-1;margin-bottom:16px}
@@ -509,12 +537,12 @@
 
     <h1 class="hero-title">
       <span class="line"><span style="--d:60ms">Francisco Iago</span></span>
-      <span class="line"><span style="--d:170ms"><em>dos Reis Ferreira</em></span></span>
+      <span class="line"><span style="--d:170ms"><em>dos R. Ferreira</em></span></span>
     </h1>
 
     <div class="grid hero-grid">
       <div class="hero-copy">
-        <p class="hero-role" style="--d:380ms"><span>Das bases e pipelines até o modelo, o indicador e o relatório que chega a quem decide.</span></p>
+        <p class="hero-role" style="--d:380ms">Estatístico (UnB) e analista de dados. <span>Das bases e pipelines até o modelo, o indicador e o relatório que chega a quem decide.</span></p>
         <ul class="hero-tags" style="--d:450ms" aria-label="Áreas de atuação">
           <li>Engenharia de dados</li><li>Modelagem estatística</li><li>Machine learning</li><li>Business Intelligence</li><li>Planos amostrais</li>
         </ul>
@@ -524,32 +552,43 @@
         </div>
       </div>
 
-      <figure class="chart" aria-label="Ilustração: regressão linear com intervalo de confiança de 95%">
-        <figcaption class="chart-cap"><b>ŷ = 0,57 + 0,67x</b><span>IC 95% · n = 34</span></figcaption>
-        <svg viewBox="0 0 400 260" role="img" aria-hidden="true">
+      <figure class="chart" aria-labelledby="regCap">
+        <figcaption class="chart-cap" id="regCap"><b id="regEq">ŷ = 0,57 + 0,67x</b><span id="regStats">IC 95% · n = 35</span></figcaption>
+        <svg id="reg" viewBox="0 0 400 260" role="img" aria-label="Regressão linear simples interativa: pontos observados, reta de mínimos quadrados e intervalo de confiança de 95% para a média">
+          <defs><clipPath id="regClip"><rect x="30" y="20" width="360" height="210"/></clipPath></defs>
           <g class="gridl">
             <line x1="30" y1="40" x2="390" y2="40"/><line x1="30" y1="95" x2="390" y2="95"/>
             <line x1="30" y1="150" x2="390" y2="150"/><line x1="30" y1="205" x2="390" y2="205"/>
           </g>
+          <rect class="plot-hit" x="30" y="20" width="360" height="210"/>
           <line class="axis" x1="30" y1="230" x2="390" y2="230"/>
           <line class="axis" x1="30" y1="20" x2="30" y2="230"/>
           <text x="30" y="246" text-anchor="middle">0</text><text x="210" y="246" text-anchor="middle">5</text><text x="390" y="246" text-anchor="middle">10</text>
-          <path class="band" d="M30 205 L390 58 L390 98 L30 232 Z"/>
+          <text x="22" y="233" text-anchor="end">0</text><text x="22" y="128" text-anchor="end">5</text><text x="22" y="23" text-anchor="end">10</text>
+          <path class="band" id="regBand" clip-path="url(#regClip)"/>
+          <path class="fit" id="regFit" pathLength="1" clip-path="url(#regClip)"/>
           <g id="pts"></g>
-          <path class="fit" pathLength="1" d="M30 218 L390 78"/>
-          <g class="outlier">
-            <circle class="ring" cx="292" cy="52" r="10"/>
-            <circle cx="292" cy="52" r="4.5"/>
-            <text class="note" x="306" y="40">outlier</text>
-          </g>
+          <text class="note" id="regOut" visibility="hidden">outlier</text>
+          <text class="empty-msg" id="regEmpty" x="210" y="125" text-anchor="middle" visibility="hidden">adicione pelo menos 3 pontos com x diferentes</text>
           <g class="cross" id="cross">
             <line class="h" x1="0" y1="0" x2="0" y2="0"/>
             <line class="v" x1="0" y1="20" x2="0" y2="230"/>
             <circle class="dot" cx="0" cy="0" r="5"/>
-            <g class="lbl"><rect x="0" y="0" width="112" height="22" rx="5"/><text x="9" y="15"></text></g>
+            <g class="lbl"><rect x="0" y="0" width="146" height="22" rx="5"/><text x="9" y="15"></text></g>
           </g>
         </svg>
-        <div class="chart-legend"><span><i style="background:var(--teal)"></i>observado</span><span><i style="background:var(--amber)"></i>ajuste</span><span><i style="background:var(--coral)"></i>outlier</span><span class="hint">↔ passe o cursor</span></div>
+        <div class="chart-controls">
+          <label class="ctl-n"><span>n simulado</span><input type="range" id="regN" min="3" max="80" step="1" value="34" aria-describedby="regNHelp"><output id="regNOut" for="regN">34</output></label>
+          <form class="ctl-add" id="regAdd" novalidate>
+            <label>x <input type="text" id="regX" inputmode="decimal" autocomplete="off" placeholder="0–10" aria-label="x, de 0 a 10"></label>
+            <label>y <input type="text" id="regY" inputmode="decimal" autocomplete="off" placeholder="0–10" aria-label="y, de 0 a 10"></label>
+            <button class="ctl-btn primary" type="submit">Adicionar</button>
+          </form>
+          <button class="ctl-btn" type="button" id="regReset">Restaurar</button>
+        </div>
+        <div class="chart-legend"><span><i style="background:var(--teal)"></i>observado</span><span><i style="background:var(--amber)"></i>ajuste (MQO)</span><span><i style="background:var(--teal);opacity:.45"></i>IC 95%</span><span><i style="background:var(--coral)"></i>outlier</span></div>
+        <p class="chart-help" id="regNHelp"><span class="fine">Clique no gráfico para adicionar um ponto, arraste para mover, clique duplo ou arraste para fora para remover.</span><span class="coarse">Toque no gráfico para adicionar um ponto, arraste para mover ou para fora para remover.</span></p>
+        <p class="sr-only" aria-live="polite" id="regLive"></p>
       </figure>
     </div>
   </div>
@@ -572,7 +611,9 @@
         <p>Busco aplicar esse repertório em <strong>consultorias de análise e avaliação</strong> para além da saúde, como finanças, educação, gênero e outras políticas públicas, e em times de dados que precisem de rigor estatístico.</p>
       </div>
       <dl class="stats">
-        <div class="stat"><dt class="tnum">5+</dt><dd>anos com dados no setor público</dd></div>
+        <div class="stat"><dt class="tnum">4+</dt><dd>anos com dados no setor público</dd></div>
+        <div class="stat"><dt class="tnum">11,8 mi</dt><dd>exames no diagnóstico nacional de qualidade laboratorial</dd></div>
+        <div class="stat"><dt class="tnum">5.570</dt><dd>municípios na análise espacial de dengue</dd></div>
         <div class="stat"><dt class="tnum">2026</dt><dd>Melhor Projeto da turma do IDASH (UW / CDC)</dd></div>
       </dl>
     </div>
@@ -655,7 +696,7 @@
             <p>Faço análises exploratórias para identificar padrões e tendências e transformo os resultados em relatórios técnicos, visualizações e apresentações para a gestão.</p>
           </div>
           <h4 class="sub mono">Entregas</h4>
-          <p class="prod-intro">Produtos técnicos elaborados como consultor da OPAS/OMS para a Coordenação-Geral de Laboratórios de Saúde Pública. Cada um parte de um problema, analisa a base nacional do GAL e termina em recomendações para os pontos focais.</p>
+          <p class="prod-intro">Produtos técnicos elaborados como consultor da OPAS/OMS para a Coordenação-Geral de Laboratórios de Saúde Pública. Cada um parte de uma pergunta de gestão, analisa a base nacional do GAL e termina em recomendações para a rede.</p>
           <div class="prods">
 
             <article class="prod">
@@ -664,7 +705,7 @@
                 <figcaption>Fig. 1 · Pareto</figcaption>
               </figure>
               <div class="prod-body">
-                <span class="tag">Produção Laboratorial · OPAS/OMS · CGLAB · 2026</span>
+                <span class="tag">Produto 1 · OPAS/OMS · CGLAB · 2026</span>
                 <h4>Qualidade laboratorial: rejeição de amostras e não conformidades em 2025</h4>
                 <p>Diagnóstico nacional de por que amostras são recusadas pelos laboratórios públicos, onde isso se concentra e o que fazer para reduzir as perdas, com foco nas falhas que acontecem antes da análise.</p>
                 <dl>
@@ -694,7 +735,7 @@
                 <figcaption>Fig. 2 · Focos de transmissão</figcaption>
               </figure>
               <div class="prod-body">
-                <span class="tag">Análise Espacial · OPAS/OMS · CGLAB · 2026</span>
+                <span class="tag">Produto 2 · OPAS/OMS · CGLAB · 2026</span>
                 <h4>Focos de transmissão: análise espacial de dengue em 2025</h4>
                 <p>Identificação dos municípios e corredores com transmissão de dengue acima do esperado, a partir dos exames confirmados em laboratório, com uma classificação de prioridade para orientar a temporada seguinte.</p>
                 <dl>
@@ -954,55 +995,243 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ---------- Pontos do gráfico (determinísticos) ----------
-     Atrasos com ease-out: os intervalos encolhem ao longo do grupo,
-     então a entrada lê como uma onda, não como um metrônomo. */
-  var g = document.getElementById('pts');
-  if (g) {
-    var s = 7, n = 34, out = '';
-    var r = function(){ s = (s*9301 + 49297) % 233280; return s/233280; };
-    for (var i = 0; i < n; i++) {
-      var x = 40 + i*10.4 + r()*6, yl = 218 - (x-30)*(140/360), y = yl + (r()-.5)*44;
-      var t = i/(n-1), d = Math.round(400 + 640*(1 - Math.pow(1-t, 2.2)));
-      out += '<circle class="pt" style="--d:' + d + 'ms" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.6"/>';
-    }
-    g.innerHTML = out;
-  }
+  /* ---------- Regressão interativa do hero ----------
+     Mínimos quadrados ordinários sobre os pontos visíveis, com intervalo de
+     confiança de 95% para a média (t de Student com n − 2 g.l.) e outliers
+     marcados pelo resíduo estudentizado (|r| > 2). Tudo recalculado a cada
+     mudança: arrastar, adicionar, remover ou alterar o n simulado. */
+  (function(){
+    var svg = document.getElementById('reg'); if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var gPts = document.getElementById('pts'), fitP = document.getElementById('regFit'), bandP = document.getElementById('regBand');
+    var outT = document.getElementById('regOut'), empty = document.getElementById('regEmpty');
+    var eqEl = document.getElementById('regEq'), statsEl = document.getElementById('regStats'), live = document.getElementById('regLive');
+    var nIn = document.getElementById('regN'), nOut = document.getElementById('regNOut');
+    var form = document.getElementById('regAdd'), inX = document.getElementById('regX'), inY = document.getElementById('regY');
+    var cross = document.getElementById('cross');
 
-  /* ---------- Leitura da reta ajustada sob o cursor ----------
-     Decorativo e explicativo: só em ponteiro fino; segue com
-     interpolação amortecida (sensação de mola), sem React/libs. */
-  var svg = document.querySelector('.chart svg'), cross = document.getElementById('cross');
-  if (svg && cross && finePointer) {
-    var h = cross.querySelector('.h'), dot = cross.querySelector('.dot'),
-        lbl = cross.querySelector('.lbl'), txt = lbl.querySelector('text');
-    var target = null, cur = null, raf = 0;
-    var fmt = function(v){ return v.toFixed(2).replace('.', ','); };
-    var render = function(x){
-      var y = 218 - (x-30)*(140/360);
-      var X = (x-30)/36, Y = (230-y)/21;
-      cross.setAttribute('transform', 'translate(' + x.toFixed(2) + ' 0)');
-      dot.setAttribute('cy', y.toFixed(2));
-      h.setAttribute('x1', (30-x).toFixed(2)); h.setAttribute('y1', y.toFixed(2)); h.setAttribute('y2', y.toFixed(2));
-      txt.textContent = 'x ' + fmt(X) + '  ŷ ' + fmt(Y);
-      var lx = x > 260 ? -124 : 12;
-      lbl.setAttribute('transform', 'translate(' + lx + ' ' + (y + 12).toFixed(2) + ')');
+    var X = function(x){ return 30 + 36*x; }, Y = function(y){ return 230 - 21*y; };
+    var clamp = function(v){ return Math.min(10, Math.max(0, v)); };
+    var f2 = function(v){ return (Math.abs(v) < .005 ? 0 : v).toFixed(2).replace('.', ','); };
+    var sg = function(v){ return (v < 0 ? '− ' : '+ ') + f2(Math.abs(v)); };
+
+    /* amostra simulada: y = 0,57 + 0,67x + ε, ε ~ N(0; 0,75²). Semente fixa e
+       prefixo estável: aumentar o n acrescenta pontos sem mexer nos que já estão. */
+    var BASE = (function(){
+      var s = 7, r = function(){ s = (s*9301 + 49297) % 233280; return s/233280; }, out = [];
+      for (var i = 0; i < 80; i++) {
+        var x = 0.4 + r()*9.2, u1 = Math.max(r(), 1e-9), u2 = r();
+        var e = Math.sqrt(-2*Math.log(u1)) * Math.cos(2*Math.PI*u2) * 0.75;
+        out.push([+x.toFixed(2), +clamp(0.57 + 0.67*x + e).toFixed(2)]);
+      }
+      return out;
+    })();
+    var base = [], manual = [], nBase = 34, seq = 0, first = true;
+    function restore(){
+      base = BASE.map(function(p, i){ return { id: 'b' + i, x: p[0], y: p[1], off: false }; });
+      manual = [{ id: 'm' + (seq++), x: 7.28, y: 8.48 }];   // o outlier da ilustração original
+      nBase = 34; nIn.value = 34; nOut.value = 34;
+    }
+    function ativos(){ return base.slice(0, nBase).filter(function(p){ return !p.off; }).concat(manual); }
+
+    /* quantil 0,975 da t de Student: tabela até 10 g.l., expansão de Cornish-Fisher depois */
+    function t975(df){
+      var T = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228];
+      if (df <= 10) return T[df - 1];
+      var z = 1.959964, z3 = z*z*z, z5 = z3*z*z, z7 = z5*z*z;
+      return z + (z3 + z)/(4*df) + (5*z5 + 16*z3 + 3*z)/(96*df*df) + (3*z7 + 19*z5 + 17*z3 - 15*z)/(384*df*df*df);
+    }
+    function ajusta(P){
+      var n = P.length; if (n < 3) return null;
+      var mx = 0, my = 0, i;
+      for (i = 0; i < n; i++) { mx += P[i].x; my += P[i].y; }
+      mx /= n; my /= n;
+      var sxx = 0, sxy = 0, syy = 0;
+      for (i = 0; i < n; i++) { var dx = P[i].x - mx, dy = P[i].y - my; sxx += dx*dx; sxy += dx*dy; syy += dy*dy; }
+      if (sxx < 1e-9) return null;
+      var b1 = sxy/sxx, b0 = my - b1*mx, sse = 0;
+      for (i = 0; i < n; i++) { var e = P[i].y - b0 - b1*P[i].x; sse += e*e; }
+      var s = Math.sqrt(sse/(n - 2));
+      return { n: n, b0: b0, b1: b1, mx: mx, sxx: sxx, s: s, t: t975(n - 2), r2: syy > 0 ? 1 - sse/syy : 1 };
+    }
+    var meia = function(F, x){ return F.t * F.s * Math.sqrt(1/F.n + (x - F.mx)*(x - F.mx)/F.sxx); };
+    var resid = function(F, p){
+      if (F.s === 0) return 0;
+      var h = 1/F.n + (p.x - F.mx)*(p.x - F.mx)/F.sxx;
+      return (p.y - F.b0 - F.b1*p.x) / (F.s * Math.sqrt(Math.max(1e-9, 1 - h)));
     };
-    var tick = function(){
-      cur += (target - cur) * 0.2;
-      if (Math.abs(target - cur) < 0.05) cur = target;
-      render(cur);
-      raf = cur !== target ? requestAnimationFrame(tick) : 0;
-    };
-    svg.addEventListener('pointermove', function(e){
-      var b = svg.getBoundingClientRect();
-      target = Math.min(390, Math.max(30, (e.clientX - b.left) / b.width * 400));
-      if (cur === null || reduce || !cross.classList.contains('on')) cur = target;
-      cross.classList.add('on');
-      if (!raf) raf = requestAnimationFrame(tick);
+
+    var F = null, nodes = {}, liveT = 0;
+    function render(){
+      var P = ativos(), vivos = {};
+      F = ajusta(P);
+      var pior = null, piorR = 2;
+      P.forEach(function(p, i){
+        vivos[p.id] = 1;
+        var c = nodes[p.id];
+        if (!c) {
+          c = document.createElementNS(NS, 'circle');
+          c.setAttribute('r', '3.8'); c.dataset.id = p.id;
+          if (first) {
+            c.setAttribute('class', 'pt intro');
+            var t = i/Math.max(1, P.length - 2);
+            c.style.setProperty('--d', (p.id.charAt(0) === 'm' ? 1650 : Math.round(400 + 640*(1 - Math.pow(1 - Math.min(1, t), 2.2)))) + 'ms');
+          } else c.setAttribute('class', 'pt new');
+          gPts.appendChild(c); nodes[p.id] = c;
+        }
+        c.setAttribute('cx', X(p.x).toFixed(1)); c.setAttribute('cy', Y(p.y).toFixed(1));
+        var r = (F && F.n >= 5) ? Math.abs(resid(F, p)) : 0;
+        c.classList.toggle('out', r > 2);
+        if (r > piorR) { piorR = r; pior = p; }
+      });
+      Object.keys(nodes).forEach(function(id){ if (!vivos[id]) { nodes[id].remove(); delete nodes[id]; } });
+      first = false;
+
+      if (F) {
+        fitP.setAttribute('d', 'M' + X(0) + ' ' + Y(F.b0).toFixed(2) + 'L' + X(10) + ' ' + Y(F.b0 + 10*F.b1).toFixed(2));
+        var up = [], dn = [];
+        for (var k = 0; k <= 48; k++) {
+          var x = 10*k/48, yh = F.b0 + F.b1*x, w = meia(F, x);
+          up.push(X(x).toFixed(1) + ' ' + Y(yh + w).toFixed(1));
+          dn.unshift(X(x).toFixed(1) + ' ' + Y(yh - w).toFixed(1));
+        }
+        bandP.setAttribute('d', 'M' + up.join('L') + 'L' + dn.join('L') + 'Z');
+        eqEl.textContent = 'ŷ = ' + f2(F.b0) + ' ' + sg(F.b1) + 'x';
+        statsEl.textContent = 'IC 95% · n = ' + F.n + ' · R² = ' + f2(F.r2);
+      } else {
+        eqEl.textContent = 'ŷ = —';
+        statsEl.textContent = 'n = ' + P.length;
+      }
+      fitP.style.visibility = bandP.style.visibility = F ? '' : 'hidden';
+      empty.setAttribute('visibility', F ? 'hidden' : 'visible');
+      if (pior) {
+        var px = X(pior.x), py = Y(pior.y), esq = px > 330;
+        outT.setAttribute('x', (px + (esq ? -10 : 10)).toFixed(1));
+        outT.setAttribute('y', (py + (py < 34 ? 16 : -8)).toFixed(1));
+        outT.setAttribute('text-anchor', esq ? 'end' : 'start');
+        outT.setAttribute('visibility', 'visible');
+      } else outT.setAttribute('visibility', 'hidden');
+      if (crossOn) desenhaCruz(cur);
+
+      clearTimeout(liveT);
+      liveT = setTimeout(function(){
+        live.textContent = F ? ('Reta ajustada: ' + eqEl.textContent + ', n = ' + F.n + ', R² = ' + f2(F.r2) + '.') : 'Pontos insuficientes para ajustar a reta.';
+      }, 700);
+    }
+    /* um recálculo por quadro; o setTimeout cobre abas em segundo plano, onde o rAF não dispara */
+    var raf = 0;
+    function agenda(){
+      if (raf) return;
+      var run = function(){ if (!raf) return; cancelAnimationFrame(raf.a); clearTimeout(raf.t); raf = 0; render(); };
+      raf = { a: requestAnimationFrame(run), t: setTimeout(run, 60) };
+    }
+
+    /* coordenadas do ponteiro no sistema do SVG */
+    function noSvg(e){
+      var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+      var q = p.matrixTransform(svg.getScreenCTM().inverse());
+      return { sx: q.x, sy: q.y, x: (q.x - 30)/36, y: (230 - q.y)/21 };
+    }
+    var dentro = function(q, m){ return q.sx >= 30 - m && q.sx <= 390 + m && q.sy >= 20 - m && q.sy <= 230 + m; };
+    function acha(id){
+      for (var i = 0; i < base.length; i++) if (base[i].id === id) return base[i];
+      for (i = 0; i < manual.length; i++) if (manual[i].id === id) return manual[i];
+      return null;
+    }
+    function remove(p){
+      if (p.id.charAt(0) === 'b') p.off = true;
+      else manual = manual.filter(function(m){ return m !== p; });
+      agenda();
+    }
+
+    /* arrastar um ponto (mouse e toque); soltar fora do gráfico remove */
+    var drag = null, toque = null;
+    gPts.addEventListener('pointerdown', function(e){
+      var c = e.target.closest('.pt'); if (!c) return;
+      e.preventDefault(); e.stopPropagation();
+      var p = acha(c.dataset.id); if (!p) return;
+      drag = { p: p, c: c }; c.setPointerCapture(e.pointerId); c.classList.add('drag');
+      escondeCruz();
     });
-    svg.addEventListener('pointerleave', function(){ cross.classList.remove('on'); });
-  }
+    gPts.addEventListener('pointermove', function(e){
+      if (!drag) return;
+      var q = noSvg(e), fora = !dentro(q, 16);
+      drag.p.x = +clamp(q.x).toFixed(2); drag.p.y = +clamp(q.y).toFixed(2);
+      drag.c.classList.toggle('removing', fora); drag.fora = fora;
+      agenda();
+    });
+    function solta(){
+      if (!drag) return;
+      drag.c.classList.remove('drag', 'removing');
+      if (drag.fora) remove(drag.p);
+      drag = null;
+    }
+    gPts.addEventListener('pointerup', solta);
+    gPts.addEventListener('pointercancel', solta);
+    gPts.addEventListener('dblclick', function(e){ var c = e.target.closest('.pt'); if (c) { var p = acha(c.dataset.id); if (p) remove(p); } });
+
+    /* clicar ou tocar numa área vazia adiciona um ponto (se não for rolagem) */
+    svg.addEventListener('pointerdown', function(e){
+      if (e.target.closest('.pt')) return;
+      toque = { x: e.clientX, y: e.clientY };
+    });
+    svg.addEventListener('pointerup', function(e){
+      if (!toque || drag) { toque = null; return; }
+      var mov = Math.abs(e.clientX - toque.x) + Math.abs(e.clientY - toque.y); toque = null;
+      if (mov > 6) return;
+      var q = noSvg(e); if (!dentro(q, 0)) return;
+      manual.push({ id: 'm' + (seq++), x: +clamp(q.x).toFixed(2), y: +clamp(q.y).toFixed(2) });
+      agenda();
+    });
+
+    /* controles */
+    nIn.addEventListener('input', function(){ nBase = +nIn.value; nOut.value = nBase; agenda(); });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var lx = parseFloat(String(inX.value).replace(',', '.')), ly = parseFloat(String(inY.value).replace(',', '.'));
+      var okX = isFinite(lx) && lx >= 0 && lx <= 10, okY = isFinite(ly) && ly >= 0 && ly <= 10;
+      inX.setAttribute('aria-invalid', String(!okX)); inY.setAttribute('aria-invalid', String(!okY));
+      if (!okX || !okY) { (okX ? inY : inX).focus(); return; }
+      manual.push({ id: 'm' + (seq++), x: lx, y: ly });
+      inX.value = ''; inY.value = ''; inX.focus();
+      agenda();
+    });
+    document.getElementById('regReset').addEventListener('click', function(){ restore(); agenda(); });
+
+    /* leitura da reta sob o cursor: ŷ e meia-largura do IC naquele x */
+    var crossOn = false, cur = null, alvo = null, craf = 0;
+    var ch = cross.querySelector('.h'), cdot = cross.querySelector('.dot'), clbl = cross.querySelector('.lbl'), ctxt = clbl.querySelector('text');
+    function desenhaCruz(px){
+      if (!F || px === null) { cross.classList.remove('on'); return; }
+      var x = (px - 30)/36, yh = F.b0 + F.b1*x, py = Math.min(230, Math.max(20, Y(yh)));
+      cross.setAttribute('transform', 'translate(' + px.toFixed(2) + ' 0)');
+      cdot.setAttribute('cy', py.toFixed(2));
+      ch.setAttribute('x1', (30 - px).toFixed(2)); ch.setAttribute('y1', py.toFixed(2)); ch.setAttribute('y2', py.toFixed(2));
+      ctxt.textContent = 'x ' + f2(x) + '  ŷ ' + f2(yh) + ' ± ' + f2(meia(F, x));
+      clbl.setAttribute('transform', 'translate(' + (px > 236 ? -158 : 12) + ' ' + Math.min(204, py + 12).toFixed(2) + ')');
+    }
+    function escondeCruz(){ crossOn = false; cross.classList.remove('on'); }
+    if (finePointer) {
+      var passo = function(){
+        cur += (alvo - cur) * 0.2;
+        if (Math.abs(alvo - cur) < 0.05) cur = alvo;
+        desenhaCruz(cur);
+        craf = cur !== alvo ? requestAnimationFrame(passo) : 0;
+      };
+      svg.addEventListener('pointermove', function(e){
+        if (drag || !F) return;
+        var q = noSvg(e);
+        if (!dentro(q, 0)) { escondeCruz(); return; }
+        alvo = q.sx;
+        if (cur === null || reduce || !crossOn) cur = alvo;
+        crossOn = true; cross.classList.add('on');
+        if (!craf) craf = requestAnimationFrame(passo);
+      });
+      svg.addEventListener('pointerleave', escondeCruz);
+    }
+
+    restore(); render();
+  })();
 
   /* ---------- Capa gerada: bolsa ---------- */
   var c = document.getElementById('candles');
