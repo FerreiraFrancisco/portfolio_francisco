@@ -212,6 +212,26 @@ input[type=number]{font-variant-numeric:tabular-nums;padding:4px 8px;width:110px
 @media (max-width:960px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}nav.links{display:none}.kpis.g4{grid-template-columns:1fr 1fr}.answer ol{grid-template-columns:1fr;gap:24px}.steps{grid-template-columns:1fr 1fr}.step,.step:first-child{padding:14px 12px 12px 0;border-right:0;border-bottom:1px solid var(--ring)}}
 @media (max-width:640px){.wrap{padding:0 18px}.lever{grid-template-columns:1fr auto}.lever .barw{display:none}.tile .v,.kpi .v{font-size:36px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- movimento ---------- */
+@keyframes rise{from{transform:translateY(105%)}}
+@keyframes up{from{opacity:0;transform:translateY(var(--y,10px))}}
+@keyframes fade{from{opacity:0}}
+@keyframes flash{from{background:color-mix(in srgb,var(--sim) 16%,transparent)}}
+h1 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .line>span{display:block;animation:rise 1000ms var(--ease-out) 60ms both}
+.enter{animation:up 760ms var(--ease-out) both;animation-delay:var(--d,0ms)}
+.enter-fade{animation:fade 700ms ease both;animation-delay:var(--d,0ms)}
+.answer ol>li{animation:up 700ms var(--ease-out) both;--y:8px}
+.answer ol>li:nth-child(1){animation-delay:420ms}
+.answer ol>li:nth-child(2){animation-delay:500ms}
+.answer ol>li:nth-child(3){animation-delay:560ms}
+.var{border-radius:8px}
+.var.flash{animation:flash 1100ms ease-out}
+@media (prefers-reduced-motion:reduce){
+  h1 .line>span,.enter,.answer ol>li{animation:fade 400ms ease both!important}
+  .enter-fade{animation-delay:0ms}
+}
 </style>
 </head>
 <body>
@@ -225,22 +245,22 @@ input[type=number]{font-variant-numeric:tabular-nums;padding:4px 8px;width:110px
 
 <main>
 <div class="wrap hero">
-  <div class="eyebrow">Projeto revisitado · TRT da 10ª Região · versão 2 · Shiny 2022 → web 2026</div>
-  <h1>Simulador do IGEST</h1>
-  <p class="subtitle">O que muda no ranking de uma vara do trabalho quando a gestão muda</p>
-  <p class="lede">Revisão do simulador que fiz em R/Shiny no TRT-10. Reimplementei o cálculo seguindo o manual da Corregedoria-Geral da Justiça do Trabalho, corrigi divergências e erros da primeira versão e levei o simulador para o navegador: agora qualquer vara dos 24 TRTs pode ser simulada, comparada por tribunal ou por faixa de movimentação, e o painel indica onde agir.</p>
-  <div class="byline"><b>Francisco Iago dos Reis Ferreira</b> · versão 1: 2022, estágio na Divisão de Gestão Estratégica do TRT-10 · revisão: nov/2026 · metodologia: Manual de Uso do IGEST (CGJT)</div>
+  <div class="eyebrow enter-fade"> TRT da 10ª Região · versão 2 · Shiny 2022 → web 2026</div>
+  <h1><span class="line"><span>Simulador do IGEST</span></span></h1>
+  <p class="subtitle enter" style="--d:200ms">O que muda no ranking de uma vara do trabalho quando a gestão muda?</p>
+  <p class="lede enter" style="--d:270ms">Revisão do simulador que fiz em R/Shiny no TRT-10. Reimplementei o cálculo seguindo o manual da Corregedoria-Geral da Justiça do Trabalho, corrigi divergências e erros da primeira versão e levei o simulador para o navegador: agora qualquer vara dos 24 TRTs pode ser simulada, comparada por tribunal ou por faixa de movimentação, e o painel indica onde agir.</p>
+  <div class="byline enter-fade" style="--d:330ms"><b>Francisco Iago dos Reis Ferreira</b> · versão 1: 2022, estágio na Divisão de Gestão Estratégica do TRT-10 · revisão: nov/2026 · metodologia: Manual de Uso do IGEST (CGJT)</div>
 
-  <div class="answer">
-    <div class="answer-hd"><span class="mono">O que a revisão encontrou</span><a class="mono" href="#simulador">abrir o simulador ↓</a></div>
+  <div class="answer enter-fade" style="--d:380ms">
+    <div class="answer-hd"><span class="mono">Correções da segunda versão</span><a class="mono" href="#simulador">ir para o simulador</a></div>
     <ol>
-      <li><span class="k">01</span><b>Um detalhe de código mudava o ranking.</b><p>A v1 truncava em zero o limite inferior do boxplot, o que o manual não prevê. Corrigido, 62 varas mudam de faixa e 146 andam mais de 50 posições.</p></li>
+      <li><span class="k">01</span><b>Um detalhe de código mudava o ranking.</b><p>A versão 1 truncava em zero o limite inferior do boxplot, o que o manual não prevê. Corrigido, 62 varas mudam de faixa e 146 andam mais de 50 posições.</p></li>
       <li><span class="k">02</span><b>O índice premia proporção, não volume.</b><p>Receber mais processos ou iniciar mais execuções piora o IGEST se as soluções não acompanharem. A v1 indicava esses sinais ao contrário.</p></li>
       <li><span class="k">03</span><b>O grupo de comparação muda a história.</b><p>A mesma vara pode ficar na faixa intermediária do país e entre as 25% melhores do próprio TRT.</p></li>
     </ol>
   </div>
 
-  <div class="grid g4 kpis top">
+  <div class="grid g4 kpis top enter-fade" style="--d:620ms">
     <div class="card tile"><div class="v">1.569</div><div class="l">varas do trabalho na base</div><div class="d">24 TRTs · 17 variáveis por vara</div></div>
     <div class="card tile"><div class="v">5</div><div class="l">problemas corrigidos na v1</div><div class="d">3 de cálculo e 2 de interface</div></div>
     <div class="card tile"><div class="v">62</div><div class="l">varas mudam de faixa</div><div class="d">entre 25% melhores, 50% intermediárias e 25% piores</div></div>
@@ -414,7 +434,7 @@ input[type=number]{font-variant-numeric:tabular-nums;padding:4px 8px;width:110px
 </main>
 
 <footer><div class="wrap">
-  Francisco Iago dos Reis Ferreira · Estatístico (UnB).
+  Francisco Iago dos Reis Ferreira · Estatístico.
   Versão 1 em R/Shiny: <a href="https://github.com/FerreiraFrancisco/Simulador-IGEST--" target="_blank" rel="noopener">código no GitHub</a>.
   Revisão em Python: <a href="igest_v2.py">igest_v2.py</a>.
   Metodologia: Manual de Uso do IGEST, Corregedoria-Geral da Justiça do Trabalho. Projeto sem vínculo oficial com o TST ou a CGJT.
@@ -525,6 +545,38 @@ function calcula(vec,gc,v1){
 function igestDe(vec,gc,v1){const b0=brutos(vec,v1);return avalia(b0,limites(gc,b0,v1)).G;}
 function posicao(R){const g=R[0].G;let p=1;for(let i=1;i<R.length;i++) if(R[i].G<g) p++;return p;}
 
+
+/* ---------- movimento: FLIP nas marcas que mudam de lugar ----------
+   Antes de redesenhar, lê onde cada marca está na tela (inclusive no meio de uma
+   animação); depois de redesenhar, anima do lugar antigo para o novo. Interrompível:
+   arrastar o controle redireciona a marca a partir de onde ela estiver. */
+const REDUZ=matchMedia("(prefers-reduced-motion: reduce)");
+function snap(root){
+  const svg=root.querySelector("svg"),m=new Map();if(!svg)return m;const b=svg.getBoundingClientRect();
+  root.querySelectorAll("[data-k]").forEach(n=>{const r=n.getBoundingClientRect();m.set(n.dataset.k,[r.left-b.left,r.right-b.left]);});
+  return m;
+}
+function flip(root,old){
+  if(REDUZ.matches||!old.size)return;
+  const svg=root.querySelector("svg");if(!svg)return;const b=svg.getBoundingClientRect();
+  root.querySelectorAll("[data-k]").forEach(n=>{
+    const o=old.get(n.dataset.k);if(!o)return;
+    const r=n.getBoundingClientRect(),n1=r.left-b.left,n2=r.right-b.left,w=n2-n1,ow=o[1]-o[0];
+    let kf;
+    if(n.dataset.flip==="span"&&w>1&&ow>=0){
+      n.style.transformBox="view-box";n.style.transformOrigin=`${n1}px 0px`;
+      kf=[{transform:`translateX(${o[0]-n1}px) scaleX(${ow/w})`},{transform:"none"}];
+    }else{
+      const dx=((o[0]+o[1])-(n1+n2))/2;if(Math.abs(dx)<.5)return;
+      kf=[{transform:`translateX(${dx}px)`},{transform:"none"}];
+    }
+    n.animate(kf,{duration:280,easing:"cubic-bezier(0.23,1,0.32,1)"});
+  });
+}
+function pisca(js){
+  if(REDUZ.matches)return;
+  js.forEach(j=>{const r=document.querySelector(`.var[data-j="${j}"]`);if(!r)return;r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash");});
+}
 /* ---------- formatação ---------- */
 const nf=(d)=>new Intl.NumberFormat("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
 const F={0:nf(0),1:nf(1),2:nf(2),3:nf(3),4:nf(4)};
@@ -632,6 +684,7 @@ document.querySelector(".presets").addEventListener("click",e=>{
     case "baixa": [12,13].forEach(j=>st.vals[j]=r[j]*1.1); break;
     case "reset": st.vals=r.slice(); break;
   }
+  pisca({acervo:[1,2,3],serv:[14],exec:[6],baixa:[12,13]}[b.dataset.p]||[]);
   syncInputs(); schedule();
 });
 
@@ -712,7 +765,7 @@ function drawLevers(gc,g0){
     <div class="barw"><div class="bar" style="width:${Math.max(4,100*(-r.dg)/mx)}%"></div></div>
     <div style="display:flex;gap:8px;align-items:center"><span class="val">${sgn(r.dg,4)}</span><button class="chip" type="button" data-j="${r.j}" data-dir="${r.dir}">aplicar</button></div></div>`).join("")+foot;
 }
-$("#levers").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(!b)return;const j=+b.dataset.j;st.vals[j]*=(+b.dataset.dir>0?1.1:.9);syncInputs();schedule();});
+$("#levers").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(!b)return;const j=+b.dataset.j;st.vals[j]*=(+b.dataset.dir>0?1.1:.9);syncInputs();schedule();pisca([j]);});
 
 function drawMeso(real,simc){
   const el=$("#chartMeso"),W=el.clientWidth||600,rowH=40,m={l:150,r:56,t:6,b:24},H=m.t+m.b+rowH*5;
@@ -726,12 +779,12 @@ function drawMeso(real,simc){
     s+=`<line x1="${x(med[k])}" x2="${x(med[k])}" y1="${y-11}" y2="${y+11}" stroke="var(--axis)" stroke-width="2"/>`;
     if(a!==null&&b!==null){
       const col=b<a-1e-9?"var(--good)":b>a+1e-9?"var(--bad)":"var(--axis)";
-      s+=`<line x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;
-      s+=`<circle cx="${x(a)}" cy="${y}" r="6" fill="var(--real)"/><circle cx="${x(b)}" cy="${y}" r="6" fill="var(--sim)" stroke="var(--surface)" stroke-width="2"/>`;
+      s+=`<line data-k="l${k}" data-flip="span" x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;
+      s+=`<circle data-k="r${k}" cx="${x(a)}" cy="${y}" r="6" fill="var(--real)"/><circle data-k="s${k}" cx="${x(b)}" cy="${y}" r="6" fill="var(--sim)" stroke="var(--surface)" stroke-width="2"/>`;
       s+=`<text x="${W-m.r+10}" y="${y+4}" class="ink">${fmt(b,3)}</text>`;
     }
   });
-  el.innerHTML=s+"</svg>";
+  const old=snap(el);el.innerHTML=s+"</svg>";flip(el,old);
 }
 function drawDist(simc,gR,gS,n){
   const el=$("#chartDist"),W=el.clientWidth||400,H=190,m={l:8,r:8,t:18,b:24};
@@ -744,10 +797,10 @@ function drawDist(simc,gR,gS,n){
   cnt.forEach((c,i)=>{const a=lo+i*bw,mid=a+bw/2,col=mid<=q1?"var(--q1)":mid>q3?"var(--q3)":"var(--q2)";
     s+=`<rect x="${x(a)+.5}" y="${y(c)}" width="${Math.max(1,x(a+bw)-x(a)-1)}" height="${H-m.b-y(c)}" fill="${col}" rx="1.5"/>`;});
   s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--axis)"/>`;
-  const mk=(g,c,lab,dy)=>`<line x1="${x(g)}" x2="${x(g)}" y1="${m.t-4}" y2="${H-m.b}" stroke="${c}" stroke-width="2" ${c==="var(--real)"?'stroke-dasharray="3 3"':""}/><text x="${x(g)}" y="${m.t-8+dy}" text-anchor="${x(g)>W*.75?"end":"start"}" class="ink2" style="font-weight:600">${lab}</text>`;
+  const mk=(g,c,lab,dy)=>`<line data-k="m${lab}" x1="${x(g)}" x2="${x(g)}" y1="${m.t-4}" y2="${H-m.b}" stroke="${c}" stroke-width="2" ${c==="var(--real)"?'stroke-dasharray="3 3"':""}/><text x="${x(g)}" y="${m.t-8+dy}" text-anchor="${x(g)>W*.75?"end":"start"}" class="ink2" style="font-weight:600">${lab}</text>`;
   s+=mk(gR,"var(--real)","real",0)+mk(gS,"var(--sim)","simulado",Math.abs(x(gS)-x(gR))<60?-12:0);
   s+=`<text x="${m.l}" y="${H-6}">${fmt(lo,2)}</text><text x="${W-m.r}" y="${H-6}" text-anchor="end">${fmt(hi,2)}</text><text x="${W/2}" y="${H-6}" text-anchor="middle">IGEST (menor é melhor)</text></svg>`;
-  el.innerHTML=s;
+  const old=snap(el);el.innerHTML=s;flip(el,old);
   $("#distNote").textContent=`${F[0].format(n)} varas no grupo. Mediana ${fmt(quantil(gs,.5),3)}; 25% melhores até ${fmt(q1,3)}; 25% piores acima de ${fmt(q3,3)}.`;
 }
 function drawRank(simc,mem,pS){
